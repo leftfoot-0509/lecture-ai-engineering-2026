@@ -5,10 +5,13 @@
 <!-- [tool call] の行は、表示された行をそのまま貼り付けてください。終わらなかった STEP は、空欄のままでかまいません。 -->
 
 - STEP 1 のツールの名前：
-- STEP 2 の [tool call]：
-- STEP 3 の [tool call]：
-- STEP 4 の [tool call]：
-- 気づき・疑問：
+    - 1つ目：`search_glossary`, `get_lecture_summary`, `make_quiz`
+    - 2つ目：`glossary_search_glossary`
+- STEP 2 の [tool call]：glossary_search_glossary({'query': '3レベル'})
+- STEP 3 の [tool call]：fetch_fetch({'url': 'https://modelcontextprotocol.io/'})
+- STEP 4 の [tool call]：aws_aws___search_documentation({'search_phrase': 'Amazon S3 バージョニング 概要', 'topics': ['general']})  
+aws_aws___search_documentation({'search_phrase': 'Using versioning Amazon S3 developer guide overview', 'topics': ['general']})
+- 気づき・疑問：外部のツールも簡単に追加できることに気づいた。人が直接確認する以外で、信用できるMCPサーバーかを判断する方法があるのか疑問に思った。
 
 ## 宿題
 
