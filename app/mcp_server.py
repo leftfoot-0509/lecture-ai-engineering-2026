@@ -28,6 +28,15 @@ server = MCPServer(
 server.tool()(tools.search_glossary)
 
 # TODO(宿題・基礎): get_lecture_summary も公開しよう
+server.tool()(tools.get_lecture_summary)
+
+# 宿題・実装 
+@server.tool()
+def make_quiz(lecture: int) -> str:
+    """指定した回の確認問題と答えを返す。用意されていない回にはメッセージを返す。"""
+    if lecture < 1 or lecture > 13:
+        return "指定された回は存在しません。講座は第1回から第13回までです。"
+    return tools.make_quiz(lecture)
 
 
 def main() -> None:
