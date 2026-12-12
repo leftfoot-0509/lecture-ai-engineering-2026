@@ -4,23 +4,71 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：EO66OFZ2PD0CN
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-12-12T11:13:34.946000+00:00 2026/12/12/[$LATEST]dd73821490404c03ae698ea4f622b322 Using model: us.amazon.nova-lite-v1:0
+2026-12-12T11:13:36.489000+00:00 2026/12/12/[$LATEST]dd73821490404c03ae698ea4f622b322 Bedrock response: {"output": {"message": {"content": [{"text": "どんなことでも質問してください！例えば、以下のようなトピックについて質問できます：\n\n1. **一般的な知識**: 歴史、地理、科学、技術など\n2. **学問的質問**: 数学、物理学、化学、生物学、文学など\n3. **実用的な質問**: 料理、DIY、テクノロジーの使い方など\n4. **趣味や娯楽**: 映画、音楽、スポーツ、ゲームなど\n5. **言語学習**: 単語やフレーズの意味、文法の使い方など\n6. **キャリアや就職**: 職業の説明、履歴書の書き方など\n\n何か特定の質問がありますか？お手伝いしますよ！"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 7, "outputTokens": 172, "totalTokens": 179, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-12T11:13:36.505000+00:00 2026/12/12/[$LATEST]dd73821490404c03ae698ea4f622b322 REPORT RequestId: 0246f460-6e2d-413d-99ab-2de614b840e9 Duration: 3249.22 ms    Billed Duration: 3580 ms     Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 329.83 ms
 ```
 
-- 気づき・疑問：
+- 気づき・疑問：アクセスの権限を簡単に付与できることに気づいた。
 
 ## 宿題
 
