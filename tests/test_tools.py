@@ -39,10 +39,16 @@ def test_lecture_summary():
     assert "まだありません" in tools.get_lecture_summary(99)
 
 
-def test_make_quiz_uses_a_term_from_the_requested_lecture():
-    quiz = json.loads(tools.make_quiz(2))
+def test_make_quiz_uses_a_term_from_the_requested_lecture(monkeypatch):
     lecture_terms = [term for term in tools.load_glossary() if term["lecture"] == 2]
-    selected = next(term for term in lecture_terms if term["term"] in quiz["question"])
+    selected = next(term for term in lecture_terms if term["term"] == "教師ありファインチューニング（SFT）")
+
+    def choose_term(candidates):
+        assert candidates == lecture_terms
+        return selected
+
+    monkeypatch.setattr(tools.random, "choice", choose_term)
+    quiz = json.loads(tools.make_quiz(2))
 
     assert quiz == {
         "question": f"「{selected['term']}」の意味は？",

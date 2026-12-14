@@ -47,8 +47,8 @@ def test_glossary_server_exposes_search_tool(tmp_path):
     assert QUIZ_TOOL in offered
 
 
-def test_make_quiz_reports_when_lecture_has_no_terms():
-    assert "第0回の用語が用語集にありません" in make_quiz(0)
+def test_make_quiz_rejects_out_of_range_lecture():
+    assert "指定された回は存在しません" in make_quiz(0)
 
 
 def test_glossary_result_comes_back_through_mcp(tmp_path):
