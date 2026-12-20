@@ -4,8 +4,8 @@
 
 ## 使った環境
 
-- 使った環境：open-quri（手元のパソコン / Codespaces） / Quri（quri.omnicamp.us）
-- 使ったモデル（open-quri のとき。トレースの `[versions]` の `model=`）：
+- 使った環境：open-quri（Codespaces）
+- 使ったモデル（open-quri のとき。トレースの `[versions]` の `model=`）：gemini-3.5-flash-lite
 
 ## 質問と判定
 
@@ -13,22 +13,34 @@
 
 | # | 質問 | 判定（○・△・×） | 一言メモ |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 新しい作業ブランチの作り方を教えてください。 | △ | 演習資料と同様に、前の回までの作業が終わっている場合と終わってない場合の手順を分けて示した。しかし、それぞれのコマンドの説明はなかった。 |
+| 2 | 宿題の締切はいつですか？ | △ | 第7回の例外については回答していない。「岩佐ワ」の誤植あり。 |
+| 3 | 第5回と第6回の演習の違いは？ | △ | 「ツールを呼び出す仕組み」に違いがあることを説明したが、出典は不明であった。 |
 
-- 原因がありそうなところ（一言）：
+- 原因がありそうなところ（一言）：資料と一般知識の区別が不明確である。
 - 失敗の分類と件数：
+    - 1：教えすぎる
+    - 2：チャンクが返らない
+    - 3：区別せずに書く
 
 ## 変更と前後の比較
 
 <!-- 実装・発展で書きます。基礎でも、演習の STEP 3 を行ったときは書いてかまいません。 -->
 
-- 変えた 1 か所：
-- 比べた質問：
-- 変更前の回答（要点）とトレースの `prompt=`：
-- 変更後の回答（要点）とトレースの `prompt=`：
-- 違い（変わらなかった場合も、そのまま書く）：
+- 変えた 1 か所：`packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py`における`_ANSWER_RULES`の`"If only … supplement. "`と`\n"`の間に、`"Even when the materials support most of the answer, label any step, command, or recommendation that does not appear in the retrieved materials as a general-knowledge supplement.`を追加した。
+- 比べた質問：新しい作業ブランチの作り方を教えてください。
+- 変更前の回答（要点）とトレースの `prompt=`：演習資料にある内容をそのまま回答した。`prompt=e8bc154203bc`であった。
+```bash
+git switch main
+git pull --no-rebase
+git switch -c lec08
+uv sync --frozen
+```
+- 変更後の回答（要点）とトレースの `prompt=`：新しい作業ブランチを作るコマンドのみを回答した。`prompt=657aa0594389`であった。
+```bash
+git switch -c <新しいブランチ名>
+```
+- 違い（変わらなかった場合も、そのまま書く）：変更後は「補足（一般知識の補足）」が追加され、すでに存在するブランチを新しく作り直したい場合や、別の方法もあることを示しつつも、回答したコマンドがシンプルであることを補足していた。
 
 ## 宿題
 
